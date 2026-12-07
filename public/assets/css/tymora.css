@@ -1,0 +1,817 @@
+:root {
+    --tymora-bg: #f8fafc;
+    --tymora-surface: #ffffff;
+    --tymora-border: #e2e8f0;
+    --tymora-ink: #0f172a;
+    --tymora-muted: #475569;
+    --tymora-sidebar: #0f172a;
+    --tymora-sidebar-ink: #cbd5e1;
+    --tymora-sidebar-active: #1e293b;
+    --tymora-accent: #0f766e;
+    --tymora-accent-hover: #115e59;
+    --tymora-danger: #dc2626;
+    --tymora-warning: #d97706;
+    --tymora-success: #15803d;
+    --tymora-radius: 8px;
+}
+
+body {
+    background: var(--tymora-bg);
+    color: var(--tymora-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: inherit;
+    color: var(--tymora-ink);
+}
+
+/* Restore accessible keyboard focus rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--tymora-accent) !important;
+    outline-offset: 2px;
+    box-shadow: none !important;
+}
+
+/* Shell */
+.topbar .topbar-left,
+.side-menu {
+    background: var(--tymora-sidebar);
+}
+
+.tymora-sidebar-scroll {
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+.topbar .topbar-left .logo {
+    color: #ffffff !important;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.tymora-brand em {
+    font-style: normal;
+    color: #5eead4;
+    font-weight: 600;
+}
+
+.tymora-brand-sm {
+    font-style: normal;
+    font-weight: 700;
+    color: #5eead4 !important;
+}
+
+.navbar-custom {
+    background: var(--tymora-surface);
+    border-bottom: 1px solid var(--tymora-border);
+}
+
+.button-menu-mobile {
+    background: transparent;
+    color: var(--tymora-ink);
+}
+
+.notification-list .nav-link,
+.notification-list .noti-icon {
+    color: var(--tymora-ink);
+}
+
+#sidebar-menu > ul > li > a {
+    color: var(--tymora-sidebar-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 20px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#sidebar-menu > ul > li > a:hover,
+#sidebar-menu > ul > li > a:focus {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#sidebar-menu > ul > li > a.mm-active {
+    color: #ffffff !important;
+    background: var(--tymora-sidebar-active);
+    border-left: 3px solid #2dd4bf;
+    padding-left: 17px;
+}
+
+.menu-title {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.footer {
+    background: var(--tymora-surface);
+    border-top: 1px solid var(--tymora-border);
+    color: var(--tymora-muted);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+/* Cards & Page Header */
+.card {
+    background: var(--tymora-surface);
+    border: 1px solid var(--tymora-border);
+    border-radius: var(--tymora-radius);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    margin-bottom: 24px;
+}
+
+.card-header {
+    background: var(--tymora-surface);
+    border-bottom: 1px solid var(--tymora-border);
+    padding: 14px 20px;
+}
+
+.page-title-box {
+    padding: 18px 0 14px;
+}
+
+.page-title-box .page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tymora-ink);
+}
+
+.page-title-box .breadcrumb {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.page-title-box .breadcrumb a {
+    color: var(--tymora-accent);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--tymora-accent);
+    border-color: var(--tymora-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--tymora-accent-hover) !important;
+    border-color: var(--tymora-accent-hover) !important;
+}
+
+.btn-outline-primary {
+    color: var(--tymora-accent);
+    border-color: var(--tymora-accent);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--tymora-accent);
+    border-color: var(--tymora-accent);
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: var(--tymora-danger);
+    border-color: var(--tymora-danger);
+}
+
+/* Metric Cards */
+.tymora-stat-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tymora-stat-card:hover {
+    border-color: var(--tymora-accent);
+    color: inherit;
+}
+
+.tymora-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tymora-muted);
+}
+
+.tymora-stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--tymora-ink);
+}
+
+.tymora-stat-sub {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tymora-muted);
+}
+
+.tymora-stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: var(--tymora-accent);
+    font-size: 16px;
+}
+
+/* Soft Badges */
+.badge-soft-success {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 600;
+}
+
+.badge-soft-warning {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 600;
+}
+
+.badge-soft-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 600;
+}
+
+.badge-soft-primary {
+    background: #ccfbf1;
+    color: #115e59;
+    font-weight: 600;
+}
+
+.badge-soft-neutral {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+}
+
+/* Tables */
+.table thead th {
+    background: #f8fafc;
+    color: var(--tymora-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--tymora-border);
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.font-weight-medium {
+    font-weight: 500;
+}
+
+.font-weight-semibold {
+    font-weight: 600;
+}
+
+.tymora-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Drill-Down Attendance Chart */
+.tymora-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 170px;
+    padding-top: 8px;
+}
+
+.tymora-chart-dense {
+    gap: 3px;
+}
+
+.tymora-chart-col {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none !important;
+    color: var(--tymora-muted);
+    border-radius: 6px;
+    padding: 4px 2px;
+    transition: background-color 0.12s ease;
+}
+
+.tymora-chart-col:hover,
+.tymora-chart-col:focus-visible {
+    background: #f1f5f9;
+    color: var(--tymora-ink);
+}
+
+.tymora-chart-count {
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 16px;
+    color: var(--tymora-ink);
+}
+
+.tymora-chart-bar-wrap {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: #f1f5f9;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 4px 0;
+}
+
+.tymora-chart-dense .tymora-chart-bar-wrap {
+    max-width: 14px;
+    border-radius: 3px;
+}
+
+.tymora-chart-seg {
+    width: 100%;
+    display: block;
+}
+
+.tymora-chart-label {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.tymora-chart-col.is-today .tymora-chart-label {
+    font-weight: 700;
+    color: var(--tymora-accent);
+}
+
+.tymora-bar-ontime {
+    background: var(--tymora-accent);
+}
+
+.tymora-bar-late {
+    background: var(--tymora-warning);
+}
+
+.tymora-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.tymora-dot-ontime {
+    background: var(--tymora-accent);
+}
+
+.tymora-dot-late {
+    background: var(--tymora-warning);
+}
+
+.tymora-dot-absent {
+    background: #cbd5e1;
+}
+
+/* Period Metric Strip & Chart Gridlines */
+.tymora-metric-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--tymora-border);
+    border-radius: 6px;
+}
+
+.tymora-metric-strip-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.tymora-metric-strip-item strong {
+    font-size: 16px;
+    color: var(--tymora-ink);
+}
+
+.tymora-chart-frame {
+    position: relative;
+    padding-left: 38px;
+}
+
+.tymora-chart-grid {
+    position: absolute;
+    inset: 20px 0 22px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.tymora-chart-grid span {
+    font-size: 10px;
+    color: #94a3b8;
+    border-bottom: 1px dashed #e2e8f0;
+    line-height: 1;
+    padding-bottom: 2px;
+}
+
+.tymora-chart-frame .tymora-chart {
+    position: relative;
+    z-index: 1;
+}
+
+/* Today's Breakdown SVG Donut */
+.tymora-donut-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    margin: 0 auto;
+}
+
+.tymora-donut-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.tymora-donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.tymora-donut-center strong {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--tymora-ink);
+}
+
+.tymora-donut-center span {
+    font-size: 11px;
+    color: var(--tymora-muted);
+}
+
+.tymora-breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tymora-breakdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: var(--tymora-ink);
+    background: #f8fafc;
+    font-size: 13px;
+    transition: background-color 0.12s ease;
+}
+
+.tymora-breakdown-row:hover {
+    background: #f1f5f9;
+    color: var(--tymora-ink);
+}
+
+/* Monochrome Initials Avatar & Shift Coverage Progress */
+.tymora-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ccfbf1;
+    color: #115e59;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tymora-avatar-muted {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.tymora-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.tymora-progress-bar {
+    height: 100%;
+    background: var(--tymora-accent);
+    border-radius: 999px;
+}
+
+/* Mobile Polish (30D chart & metric strip) */
+@media (max-width: 576px) {
+    .tymora-metric-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .tymora-chart-frame {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tymora-chart-dense {
+        min-width: 520px;
+    }
+}
+
+/* Dark Mode Theme */
+[data-theme="dark"] {
+    --tymora-bg: #0b1120;
+    --tymora-surface: #111827;
+    --tymora-border: #1f2937;
+    --tymora-ink: #f1f5f9;
+    --tymora-muted: #94a3b8;
+    --tymora-sidebar: #090e1a;
+    --tymora-sidebar-ink: #cbd5e1;
+    --tymora-sidebar-active: #1e293b;
+    --tymora-accent: #14b8a6;
+    --tymora-accent-hover: #0d9488;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--tymora-surface) !important;
+    color: var(--tymora-ink);
+    border-color: var(--tymora-border);
+}
+
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer,
+[data-theme="dark"] .dropdown-divider {
+    border-color: var(--tymora-border) !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--tymora-ink);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .text-dark {
+    color: var(--tymora-ink) !important;
+}
+
+[data-theme="dark"] .text-muted {
+    color: var(--tymora-muted) !important;
+}
+
+[data-theme="dark"] .table {
+    color: var(--tymora-ink);
+}
+
+[data-theme="dark"] .table th,
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table-bordered {
+    border-color: var(--tymora-border);
+}
+
+[data-theme="dark"] .table thead th,
+[data-theme="dark"] .tymora-sheet-table thead .tymora-sticky-col,
+[data-theme="dark"] .tymora-metric-strip,
+[data-theme="dark"] .tymora-breakdown-row,
+[data-theme="dark"] .tymora-weekend,
+[data-theme="dark"] .tymora-chart-bar-wrap,
+[data-theme="dark"] .tymora-stat-icon {
+    background-color: #1e293b !important;
+}
+
+[data-theme="dark"] .tymora-today {
+    background-color: rgba(20, 184, 166, 0.14) !important;
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover,
+[data-theme="dark"] .tymora-breakdown-row:hover,
+[data-theme="dark"] .tymora-chart-col:hover {
+    background-color: #1e293b;
+    color: var(--tymora-ink);
+}
+
+[data-theme="dark"] .form-control {
+    background-color: #0b1120;
+    border-color: #334155;
+    color: var(--tymora-ink);
+}
+
+[data-theme="dark"] .form-control:focus {
+    background-color: #0b1120;
+    border-color: var(--tymora-accent);
+    color: var(--tymora-ink);
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .badge-soft-neutral {
+    background: #1e293b;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .badge-soft-primary {
+    background: rgba(20, 184, 166, 0.18);
+    color: #5eead4;
+}
+
+[data-theme="dark"] .badge-soft-success {
+    background: rgba(34, 197, 94, 0.18);
+    color: #86efac;
+}
+
+[data-theme="dark"] .badge-soft-warning {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+}
+
+[data-theme="dark"] .badge-soft-danger {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .tymora-progress {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .close {
+    color: var(--tymora-ink);
+    text-shadow: none;
+}
+
+/* Attendance Sheet & Report */
+.tymora-sheet-wrap {
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid var(--tymora-border);
+    border-radius: 6px;
+}
+
+.tymora-sheet-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tymora-sheet-table th,
+.tymora-sheet-table td {
+    min-width: 58px;
+    white-space: nowrap;
+}
+
+.tymora-sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--tymora-surface) !important;
+    min-width: 175px !important;
+    box-shadow: 2px 0 4px rgba(15, 23, 42, 0.05);
+}
+
+.tymora-sheet-table thead .tymora-sticky-col {
+    z-index: 3;
+    background: #f8fafc !important;
+}
+
+.tymora-weekend {
+    background-color: #f8fafc;
+}
+
+.tymora-today {
+    background-color: #f0fdfa !important;
+}
+
+.tymora-check-pair,
+.tymora-status-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+.tymora-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 11px;
+    color: var(--tymora-muted);
+    cursor: pointer;
+}
+
+/* Empty States */
+.tymora-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--tymora-muted);
+}
+
+.tymora-empty i {
+    font-size: 28px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.tymora-empty h5 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.tymora-empty p {
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+/* Auth Page */
+.tymora-auth-body {
+    background: var(--tymora-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.tymora-auth-wrap {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Print */
+@media print {
+    .tymora-no-print,
+    .topbar,
+    .side-menu,
+    .footer {
+        display: none !important;
+    }
+
+    .content-page {
+        margin-left: 0 !important;
+    }
+
+    .content-page .content {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .tymora-sheet-wrap {
+        max-height: none;
+        overflow: visible;
+        border: none;
+    }
+}

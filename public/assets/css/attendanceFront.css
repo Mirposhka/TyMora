@@ -1,52 +1,77 @@
 
     
-        .full-height {
-            height: 100vh;
-        }
+.tymora-welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    background: #0f172a;
+    color: #f8fafc;
+}
 
-        .flex-center {
-            align-items: center;
-            display: flex;
-            justify-content: center;
-        }
+.tymora-welcome-card {
+    width: 100%;
+    max-width: 460px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 32px 28px 24px;
+    text-align: center;
+}
 
-        .position-ref {
-            position: relative;
-        }
+.tymora-welcome-brand {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5eead4;
+    margin-bottom: 6px;
+}
 
-        .top-right {
-            position: absolute;
-            right: 10px;
-            top: 18px;
-        }
+.tymora-clock {
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.15;
+    margin: 12px 0 4px;
+}
 
-        .modal-content {
-            text-align: center;
-        }
+.tymora-clock-date {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 22px;
+}
 
-        .title {
-            font-size: 84px;
-        }
+.tymora-kiosk-input {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #ffffff;
+}
 
-        .links>a {
-            color: #636b6f;
-            padding: 0 25px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .1rem;
-            text-decoration: none;
-            text-transform: uppercase;
-        }
+.tymora-kiosk-input::placeholder {
+    color: #64748b;
+}
 
-        .m-b-md {
-            margin-bottom: 30px;
-        }
+.tymora-kiosk-input:focus {
+    background: #0f172a;
+    border-color: #2dd4bf;
+    color: #ffffff;
+}
 
-        .clockStyle {
-            font-size: 120px;
-            margin: 0 150px;
-            padding: 10px;
-            color: #ffffff;
-            width: 900px;
-            text-align: center;
-        }
+.tymora-welcome-footer {
+    border-top: 1px solid #334155;
+}
+
+.tymora-admin-link {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tymora-admin-link:hover {
+    color: #5eead4;
+}
