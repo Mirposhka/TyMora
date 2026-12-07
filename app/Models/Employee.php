@@ -10,45 +10,47 @@ class Employee extends Model
 {
     use HasFactory, Notifiable;
     
-    public function getRouteKeyName()
-    {
-        return 'name';
-    }
     protected $table = 'employees';
     protected $fillable = [
-        'name', 'email', 'pin_code'
+        'name', 'position', 'email', 'pin_code', 'allow_remote_punch',
     ];
 
-  
+    protected $casts = [
+        'allow_remote_punch' => 'boolean',
+    ];
+
     protected $hidden = [
         'pin_code', 'remember_token',
     ];
 
-
     public function check()
     {
-        return $this->hasMany(Check::class);
+        return $this->hasMany(Check::class, 'emp_id');
     }
 
     public function attendance()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(Attendance::class, 'emp_id');
     }
+
     public function latetime()
     {
-        return $this->hasMany(Latetime::class);
+        return $this->hasMany(Latetime::class, 'emp_id');
     }
+
     public function leave()
     {
-        return $this->hasMany(Leave::class);
+        return $this->hasMany(Leave::class, 'emp_id');
     }
+
     public function overtime()
     {
-        return $this->hasMany(Overtime::class);
+        return $this->hasMany(Overtime::class, 'emp_id');
     }
+
     public function schedules()
     {
-        return $this->belongsToMany('App\Models\Schedule', 'schedule_employees', 'emp_id', 'schedule_id');
+        return $this->belongsToMany(Schedule::class, 'schedule_employees', 'emp_id', 'schedule_id');
     }
 
 
