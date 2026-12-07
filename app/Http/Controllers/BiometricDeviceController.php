@@ -2,79 +2,72 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 use App\Helpers\FingerHelper;
-
-use App\Http\Controllers\Controller;
-
 use App\Http\Requests\FingerDevice\StoreRequest;
-
 use App\Http\Requests\FingerDevice\UpdateRequest;
-
-use App\Jobs\GetAttendanceJob;
-
-use App\Models\FingerDevices;
-
-use App\Models\Employee;
 use App\Models\Attendance;
+use App\Models\Employee;
+use App\Models\FingerDevices;
 use App\Models\Leave;
-
-use Gate;
-
 use Illuminate\Http\RedirectResponse;
-
+use Illuminate\Support\Facades\DB;
 use Rats\Zkteco\Lib\ZKTeco;
-
-use Symfony\Component\HttpFoundation\Response;
 
 class BiometricDeviceController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
-        $devices = FingerDevices::all();
+        $devices = FingerDevices::latest()->get();
 
         return view('admin.fingerDevices.index', compact('devices'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         return view('admin.fingerDevices.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(StoreRequest $request): RedirectResponse
     {
         $helper = new FingerHelper();
-
         $device = $helper->init($request->input('ip'));
 
-        if ($device->connect()) {
-            // Serial Number Sample CDQ9192960002\x00
+        try {
+            if (!$device->connect()) {
+                flash()->error('Connection Failed', 'Unable to connect to biometric device at ' . $request->input('ip') . '.');
+
+                return redirect()->route('finger_device.index');
+            }
 
             $serial = $helper->getSerial($device);
+            $device->disconnect();
+        } catch (\Throwable $e) {
+            flash()->error('Connection Failed', 'Unable to communicate with biometric device.');
 
-            FingerDevices::create($request->validated() + ['serialNumber' => $serial]);
-
-            flash()->success('Success', 'Biometric Device created successfully !');
-        } else {
-            flash()->error('Oops', ' Failed connecting to Biometric Device !');
+            return redirect()->route('finger_device.index');
         }
+
+        if (!$serial) {
+            flash()->error('Device Error', 'Connected to device, but could not read its serial number.');
+
+            return redirect()->route('finger_device.index');
+        }
+
+        $existing = FingerDevices::withTrashed()->where('serialNumber', $serial)->first();
+        if ($existing) {
+            if ($existing->trashed()) {
+                $existing->restore();
+                $existing->update($request->validated());
+                flash()->success('Restored', 'Biometric device restored and updated.');
+            } else {
+                flash()->error('Duplicate Device', 'A device with serial number ' . $serial . ' is already registered.');
+            }
+
+            return redirect()->route('finger_device.index');
+        }
+
+        FingerDevices::create($request->validated() + ['serialNumber' => $serial]);
+        flash()->success('Success', 'Biometric device added.');
 
         return redirect()->route('finger_device.index');
     }
@@ -92,112 +85,212 @@ class BiometricDeviceController extends Controller
     public function update(UpdateRequest $request, FingerDevices $fingerDevice): RedirectResponse
     {
         $fingerDevice->update($request->validated());
-
-        flash()->success('Success', 'Biometric Device Updated successfully !');
+        flash()->success('Success', 'Biometric device updated.');
 
         return redirect()->route('finger_device.index');
     }
+
     public function destroy(FingerDevices $fingerDevice): RedirectResponse
     {
         try {
             $fingerDevice->delete();
-        } catch (\Exception $e) {
-            toast("Failed to delete {$fingerDevice->name}", 'error');
+        } catch (\Throwable $e) {
+            flash()->error('Error', 'Failed to delete ' . $fingerDevice->name . '.');
+
+            return back();
         }
 
-        flash()->success('Success', 'Biometric Device deleted successfully !');
+        flash()->success('Success', 'Biometric device deleted.');
 
-        return back();
+        return redirect()->route('finger_device.index');
     }
 
     public function addEmployee(FingerDevices $fingerDevice): RedirectResponse
     {
         $device = new ZKTeco($fingerDevice->ip, 4370);
 
-        $device->connect();
+        try {
+            if (!$device->connect()) {
+                flash()->error('Connection Failed', 'Could not connect to ' . $fingerDevice->name . '.');
 
-        $deviceUsers = collect($device->getUser())->pluck('uid');
+                return back();
+            }
 
-        $employees = Employee::select('name', 'id')
-            ->whereNotIn('id', $deviceUsers)
-            ->get();
+            $deviceUsers = collect($device->getUser() ?: []);
+            $existingUserIds = $deviceUsers->pluck('userid')->filter()->map(fn ($id) => (int) $id);
+            $nextUid = ((int) $deviceUsers->pluck('uid')->max()) + 1;
 
-        $i = 1;
+            $employees = Employee::select('id', 'name')
+                ->whereNotIn('id', $existingUserIds)
+                ->orderBy('id')
+                ->get();
 
-        foreach ($employees as $employee) {
-            $device->setUser($i++, $employee->id, $employee->name, '', '0', '0');
+            $added = 0;
+            foreach ($employees as $employee) {
+                $device->setUser($nextUid++, (string) $employee->id, $employee->name, '', '0', '0');
+                $added++;
+            }
+
+            $device->disconnect();
+        } catch (\Throwable $e) {
+            flash()->error('Sync Failed', 'Error pushing employees to ' . $fingerDevice->name . '.');
+
+            return back();
         }
-        flash()->success('Success', 'All Employees added to Biometric device successfully!');
+
+        flash()->success('Synced', $added . ' employee(s) pushed to ' . $fingerDevice->name . '.');
 
         return back();
     }
 
-    public function getAttendance(FingerDevices $fingerDevice)
+    public function getAttendance(FingerDevices $fingerDevice): RedirectResponse
     {
         $device = new ZKTeco($fingerDevice->ip, 4370);
 
-        $device->connect();
+        try {
+            if (!$device->connect()) {
+                flash()->error('Connection Failed', 'Could not connect to ' . $fingerDevice->name . '.');
 
-        $data = $device->getAttendance();
-        
-        foreach ($data as $key => $value) {
-            if( $value['type']==0){
-            if ($employee = Employee::whereId($value['id'])->first()) {
-                if (
-                    !Attendance::whereAttendance_date(date('Y-m-d', strtotime($value['timestamp'])))
-                        ->whereEmp_id($value['id'])
-                        ->whereType(0)
-                        ->first()
-                ) {
-                    $att_table = new Attendance();
-                    $att_table->uid = $value['uid'];
-                    $att_table->emp_id = $value['id'];
-                    $att_table->state = $value['state'];
-                    $att_table->attendance_time = date('H:i:s', strtotime($value['timestamp']));
-                    $att_table->attendance_date = date('Y-m-d', strtotime($value['timestamp']));
-                    $att_table->type = $value['type'];
+                return back();
+            }
 
-                    if (!($employee->schedules->first()->time_in >= $att_table->attendance_time)) {
-                        $att_table->status = 0;
-                        AttendanceController::lateTimeDevice($value['timestamp'],$employee);
+            $data = $device->getAttendance();
+            $device->disconnect();
+        } catch (\Throwable $e) {
+            flash()->error('Sync Failed', 'Error reading attendance from ' . $fingerDevice->name . '.');
+
+            return back();
+        }
+
+        if (!is_array($data) || empty($data)) {
+            flash()->info('No New Logs', 'No attendance records returned from ' . $fingerDevice->name . '.');
+
+            return back();
+        }
+
+        $employees = Employee::with('schedules')->get()->keyBy('id');
+        $attCount = 0;
+        $leaveCount = 0;
+
+        foreach ($data as $value) {
+            $empId = isset($value['id']) ? (int) $value['id'] : 0;
+            $employee = $employees->get($empId);
+            if (!$employee || empty($value['timestamp'])) {
+                continue;
+            }
+
+            $ts = strtotime($value['timestamp']);
+            if ($ts === false) {
+                continue;
+            }
+
+            $logDate = date('Y-m-d', $ts);
+            $logTime = date('H:i:s', $ts);
+            $type = (int) ($value['type'] ?? 0);
+            $schedule = $employee->schedules->first();
+
+            if ($type === 0) {
+                $created = DB::transaction(function () use ($value, $employee, $schedule, $logDate, $logTime, $fingerDevice) {
+                    $exists = Attendance::where('attendance_date', $logDate)
+                        ->where('emp_id', $employee->id)
+                        ->where('type', 0)
+                        ->exists();
+
+                    if ($exists) {
+                        return false;
                     }
-                    $att_table->save();
+
+                    $att = new Attendance();
+                    $att->uid = (int) ($value['uid'] ?? 0);
+                    $att->emp_id = $employee->id;
+                    $att->state = (int) ($value['state'] ?? 0);
+                    $att->attendance_time = $logTime;
+                    $att->attendance_date = $logDate;
+                    $att->type = 0;
+                    $att->source = 'biometric';
+                    $att->punch_ip = $fingerDevice->ip;
+
+                    if ($schedule && $schedule->isLate($logDate, $logTime)) {
+                        $att->status = 0;
+                        AttendanceController::lateTimeDevice($value['timestamp'], $employee);
+                    } else {
+                        $att->status = 1;
+                    }
+
+                    $att->save();
+
+                    return true;
+                });
+
+                if ($created) {
+                    $attCount++;
+                }
+            } else {
+                $created = DB::transaction(function () use ($value, $employee, $schedule, $logDate, $logTime, $type, $fingerDevice) {
+                    $exists = Leave::where('leave_date', $logDate)
+                        ->where('emp_id', $employee->id)
+                        ->where('type', $type)
+                        ->exists();
+
+                    if ($exists) {
+                        return false;
+                    }
+
+                    $leave = new Leave();
+                    $leave->uid = (int) ($value['uid'] ?? 0);
+                    $leave->emp_id = $employee->id;
+                    $leave->state = (int) ($value['state'] ?? 0);
+                    $leave->leave_time = $logTime;
+                    $leave->leave_date = $logDate;
+                    $leave->type = $type;
+                    $leave->source = 'biometric';
+                    $leave->punch_ip = $fingerDevice->ip;
+
+                    if ($schedule && $logTime < date('H:i:s', strtotime($schedule->time_out))) {
+                        $leave->status = 0;
+                    } else {
+                        $leave->status = 1;
+                        if ($schedule) {
+                            LeaveController::overTimeDevice($value['timestamp'], $employee);
+                        }
+                    }
+
+                    $leave->save();
+
+                    return true;
+                });
+
+                if ($created) {
+                    $leaveCount++;
                 }
             }
         }
-    
-        else{
-       
-            if ($employee = Employee::whereId($value['id'])->first()) {
-                if (
-                    !Leave::whereLeave_date(date('Y-m-d', strtotime($value['timestamp'])))
-                        ->whereEmp_id($value['id'])
-                        ->whereType(1)
-                        ->first()
-                ) {
-                    $lve_table = new Leave();
-                    $lve_table->uid = $value['uid'];
-                    $lve_table->emp_id = $value['id'];
-                    $lve_table->state = $value['state'];
-                    $lve_table->leave_time = date('H:i:s', strtotime($value['timestamp']));
-                    $lve_table->leave_date = date('Y-m-d', strtotime($value['timestamp']));
-                    $lve_table->type = $value['type'];
 
-                    if (!($employee->schedules->first()->time_out<=$lve_table->leave_time)) {
-                        $lve_table->status = 0;
-                        
-                    } 
-                    else {
-                        leaveController::overTimeDevice($value['timestamp'],$employee);
-                    }
-                    $lve_table->save();
-                }
+        flash()->success('Synced', "Imported {$attCount} attendance and {$leaveCount} time-out record(s).");
+
+        return back();
+    }
+
+    public function clearAttendance(FingerDevices $fingerDevice): RedirectResponse
+    {
+        $device = new ZKTeco($fingerDevice->ip, 4370);
+
+        try {
+            if (!$device->connect()) {
+                flash()->error('Connection Failed', 'Could not connect to ' . $fingerDevice->name . '.');
+
+                return back();
             }
-        }
+
+            $device->clearAttendance();
+            $device->disconnect();
+        } catch (\Throwable $e) {
+            flash()->error('Clear Failed', 'Could not clear attendance logs on ' . $fingerDevice->name . '.');
+
+            return back();
         }
 
-        
-        flash()->success('Success', 'Attendance Queue will run in a minute!');
+        flash()->success('Cleared', 'Attendance logs cleared from ' . $fingerDevice->name . '.');
 
         return back();
     }

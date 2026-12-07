@@ -2,79 +2,77 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use App\Models\Employee;
-use App\Models\Role;
-use App\Models\Schedule;
 use App\Http\Requests\EmployeeRec;
-use RealRashid\SweetAlert\Facades\Alert;
+use App\Models\Employee;
+use App\Models\Schedule;
+use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
-   
     public function index()
     {
-        
-        return view('admin.employee')->with(['employees'=> Employee::all(), 'schedules'=>Schedule::all()]);
+        return view('admin.employee')->with([
+            'employees' => Employee::with('schedules')->latest()->get(),
+            'schedules' => Schedule::orderBy('slug')->get(),
+        ]);
     }
 
     public function store(EmployeeRec $request)
     {
-        $request->validated();
+        $data = $request->validated();
 
-        $employee = new Employee;
-        $employee->name = $request->name;
-        $employee->position = $request->position;
-        $employee->email = $request->email;
-        $employee->pin_code = bcrypt($request->pin_code);
-        $employee->save();
+        DB::transaction(function () use ($data, $request) {
+            $employee = new Employee;
+            $employee->name = $data['name'];
+            $employee->position = $data['position'];
+            $employee->email = $data['email'] ?? null;
+            $employee->allow_remote_punch = $request->boolean('allow_remote_punch');
 
-        if($request->schedule){
+            if (!empty($data['pin_code'])) {
+                $employee->pin_code = bcrypt($data['pin_code']);
+            }
 
-            $schedule = Schedule::whereSlug($request->schedule)->first();
+            $employee->save();
 
-            $employee->schedules()->attach($schedule);
-        }
+            $schedule = Schedule::whereSlug($data['schedule'])->firstOrFail();
+            $employee->schedules()->sync([$schedule->id]);
+        });
 
-        // $role = Role::whereSlug('emp')->first();
+        flash()->success('Success', 'Employee record created.');
 
-        // $employee->roles()->attach($role);
-
-        flash()->success('Success','Employee Record has been created successfully !');
-
-        return redirect()->route('employees.index')->with('success');
+        return redirect()->route('employees.index');
     }
 
- 
     public function update(EmployeeRec $request, Employee $employee)
     {
-        $request->validated();
+        $data = $request->validated();
 
-        $employee->name = $request->name;
-        $employee->position = $request->position;
-        $employee->email = $request->email;
-        $employee->pin_code = bcrypt($request->pin_code);
-        $employee->save();
+        DB::transaction(function () use ($data, $employee, $request) {
+            $employee->name = $data['name'];
+            $employee->position = $data['position'];
+            $employee->email = $data['email'] ?? null;
+            $employee->allow_remote_punch = $request->boolean('allow_remote_punch');
 
-        if ($request->schedule) {
+            if (!empty($data['pin_code'])) {
+                $employee->pin_code = bcrypt($data['pin_code']);
+            }
 
-            $employee->schedules()->detach();
+            $employee->save();
 
-            $schedule = Schedule::whereSlug($request->schedule)->first();
+            $schedule = Schedule::whereSlug($data['schedule'])->firstOrFail();
+            $employee->schedules()->sync([$schedule->id]);
+        });
 
-            $employee->schedules()->attach($schedule);
-        }
+        flash()->success('Success', 'Employee record updated.');
 
-        flash()->success('Success','Employee Record has been Updated successfully !');
-
-        return redirect()->route('employees.index')->with('success');
+        return redirect()->route('employees.index');
     }
-
 
     public function destroy(Employee $employee)
     {
         $employee->delete();
-        flash()->success('Success','Employee Record has been Deleted successfully !');
-        return redirect()->route('employees.index')->with('success');
+        flash()->success('Success', 'Employee record deleted.');
+
+        return redirect()->route('employees.index');
     }
 }
