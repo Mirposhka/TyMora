@@ -1,76 +1,49 @@
 @extends('layouts.master')
 
-@section('content')
-
-    <div class="card">
-
-        <div class="card-header">
-
-            {{ trans('global.create') }} {{ trans('cruds.finger_device.title_singular') }}
-
-        </div>
-
-        <div class="card-body">
-
-            <form method="POST" action="{{ route("finger_device.store") }}">
-
-                @csrf
-
-                <div class="form-group">
-
-                    <label class="required" for="title">{{ trans('cruds.finger_device.fields.name') }}</label>
-
-                    <input class="form-control {{ $errors->has('name') ? 'is-invalid' : '' }}" type="text"
-
-                           name="name"
-
-                           id="title" value="{{ old('name', '') }}" required>
-
-                    @if($errors->has('name'))
-
-                        <span class="text-danger">{{ $errors->first('name') }}</span>
-
-                    @endif
-
-                    <span class="help-block">{{ trans('cruds.finger_device.fields.name_helper') }}</span>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label class="required" for="ip">{{ trans('cruds.finger_device.fields.ip') }}</label>
-
-                    <input class="form-control {{ $errors->has('name') ? 'is-invalid' : '' }}" type="text"
-
-                           name="ip"
-
-                           id="ip" value="{{ old('ip', '') }}" required>
-
-                    @if($errors->has('ip'))
-
-                        <span class="text-danger">{{ $errors->first('ip') }}</span>
-
-                    @endif
-
-                    <span class="help-block">{{ trans('cruds.finger_device.fields.ip_helper') }}</span>
-
-                </div>
-
-                <div class="form-group">
-
-                    <button class="btn btn-danger" type="submit">
-
-                        {{ trans('global.save') }}
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
+@section('breadcrumb')
+<div class="col-md-6">
+    <h4 class="page-title">Add Biometric Device</h4>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ route('admin') }}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('finger_device.index') }}">Biometric Devices</a></li>
+        <li class="breadcrumb-item active">Add</li>
+    </ol>
+</div>
 @endsection
+
+@section('content')
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ route('finger_device.store') }}" data-loading-text="Connecting...">
+            @csrf
+
+            <div class="form-group">
+                <label for="device_name">Device Name</label>
+                <input class="form-control @error('name') is-invalid @enderror" type="text"
+                       name="name" id="device_name" value="{{ old('name') }}" placeholder="e.g. Main Lobby Scanner" required>
+                @error('name')
+                    <span class="invalid-feedback">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="device_ip">IPv4 Address</label>
+                <input class="form-control @error('ip') is-invalid @enderror" type="text"
+                       name="ip" id="device_ip" value="{{ old('ip') }}" placeholder="e.g. 192.168.1.201" required>
+                @error('ip')
+                    <span class="invalid-feedback">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="mt-4">
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-check mr-1"></i> Connect &amp; Save
+                </button>
+                <a href="{{ route('finger_device.index') }}" class="btn btn-outline-secondary ml-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
+
 
