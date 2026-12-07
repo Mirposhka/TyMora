@@ -182,7 +182,7 @@
             <div class="card-body">
                 <div class="tymora-donut-wrap mb-3">
                     <svg viewBox="0 0 100 100" class="tymora-donut-svg" role="img" aria-label="{{ $breakdown['present_rate'] }}% present today">
-                        <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10" />
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="var(--tymora-track)" stroke-width="10" />
                         @if ($breakdown['ontime_len'] > 0)
                             <circle cx="50" cy="50" r="42" fill="none" stroke="#0f766e" stroke-width="10"
                                     stroke-dasharray="{{ $breakdown['ontime_len'] }} {{ $breakdown['circ'] }}"
