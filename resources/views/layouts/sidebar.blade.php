@@ -1,84 +1,58 @@
-      <!-- ========== Left Sidebar Start ========== -->
-            <div class="left side-menu">
-                <div class="slimscroll-menu" id="remove-scroll">
+<div class="left side-menu tymora-no-print">
+    <div class="tymora-sidebar-scroll" id="remove-scroll">
+        <nav id="sidebar-menu" aria-label="Main navigation">
+            <ul class="metismenu" id="side-menu">
+                <li class="menu-title">Overview</li>
+                <li>
+                    <a href="{{ route('admin') }}" class="{{ request()->is('admin') || request()->is('admin/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('employees.index') }}" class="{{ request()->is('employees') || request()->is('employees/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-users"></i> <span>Employees</span>
+                    </a>
+                </li>
 
-                    <!--- Sidemenu -->
-					<!-- Log on to codeastro.com for more projects! -->
-                    <div id="sidebar-menu">
-                        
-                        <!-- Left Menu Start -->
-                        <ul class="metismenu" id="side-menu">
-                            <li class="menu-title">Main</li>
-                            <li class="">
-                                <a href="{{route('admin')}}" class="waves-effect {{ request()->is("admin") || request()->is("admin/*") ? "mm active" : "" }}">
-                                    <i class="ti-home"></i> <span> Dashboard </span>
-                                </a>
-                            </li>
-                            
+                <li class="menu-title">Timekeeping</li>
+                <li>
+                    <a href="{{ route('schedule.index') }}" class="{{ request()->is('schedule') || request()->is('schedule/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-clock"></i> <span>Schedules</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('check') }}" class="{{ request()->is('check') || request()->is('check/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-check-square"></i> <span>Attendance Sheet</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('sheet-report') }}" class="{{ request()->is('sheet-report') || request()->is('sheet-report/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-file-alt"></i> <span>Sheet Report</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('attendance') }}" class="{{ request()->is('attendance') || request()->is('attendance/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-calendar-check"></i> <span>Attendance Logs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('requests.index') }}" class="{{ request()->is('requests') || request()->is('requests/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-inbox"></i> <span>Requests</span>
+                        @if (!empty($pendingRequestsCount))
+                            <span class="badge badge-warning float-right">{{ $pendingRequestsCount }}</span>
+                        @endif
+                    </a>
+                </li>
 
-                            <li>
-                            <a href="/employees" class="waves-effect {{ request()->is("employees") || request()->is("/employees/*") ? "mm active" : "" }}"><i class="ti-user"></i><span> Employees </span></a>
-                                <!-- <ul class="submenu">
-                                    <li>
-                                        <i class="dripicons-view-apps"></i><span>Employees List</span></a>
-                                    </li>
-                                   
-                                </ul> -->
-                            </li>
-							<!-- Log on to codeastro.com for more projects! -->
-                            <li class="menu-title">Management</li>
+                <li class="menu-title">Hardware</li>
+                <li>
+                    <a href="{{ route('finger_device.index') }}" class="{{ request()->is('finger_device') || request()->is('finger_device/*') ? 'mm-active' : '' }}">
+                        <i class="fas fa-fingerprint"></i> <span>Biometric Devices</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="clearfix"></div>
+    </div>
+</div>
 
-                            <li class="">
-                                <a href="/schedule" class="waves-effect {{ request()->is("schedule") || request()->is("schedule/*") ? "mm active" : "" }}">
-                                    <i class="ti-time"></i> <span> Schedule </span>
-                                </a>
-                            </li>
-                            <li class="">
-                                <a href="/check" class="waves-effect {{ request()->is("check") || request()->is("check/*") ? "mm active" : "" }}">
-                                    <i class="dripicons-to-do"></i> <span> Attendance Sheet </span>
-                                </a>
-                            </li>
-                            <li class="">
-                                <a href="/sheet-report" class="waves-effect {{ request()->is("sheet-report") || request()->is("sheet-report/*") ? "mm active" : "" }}">
-                                    <i class="dripicons-to-do"></i> <span> Sheet Report </span>
-                                </a>
-                            </li>
-
-                            <li class="">
-                                <a href="/attendance" class="waves-effect {{ request()->is("attendance") || request()->is("attendance/*") ? "mm active" : "" }}">
-                                    <i class="ti-calendar"></i> <span> Attendance Logs </span>
-                                </a>
-                            </li>
-                            <!-- <li class="">
-                                <a href="/latetime" class="waves-effect {{ request()->is("latetime") || request()->is("latetime/*") ? "mm active" : "" }}">
-                                    <i class="dripicons-warning"></i><span> Late Time </span>
-                                </a>
-                            </li> -->
-                            <!-- <li class="">
-                                <a href="/leave" class="waves-effect {{ request()->is("leave") || request()->is("leave/*") ? "mm active" : "" }}">
-                                    <i class="dripicons-backspace"></i> <span> Leave </span>
-                                </a>
-                            </li> -->
-                            <!-- <li class="">
-                                <a href="/overtime" class="waves-effect {{ request()->is("overtime") || request()->is("overtime/*") ? "mm active" : "" }}">
-                                    <i class="dripicons-alarm"></i> <span> Over Time </span>
-                                </a>
-                            </li> -->
-                            <li class="menu-title">Tools</li>
-                            <li class="">
-                                <a href="{{ route("finger_device.index") }}" class="waves-effect {{ request()->is("finger_device") || request()->is("finger_device/*") ? "mm active" : "" }}">
-                                    <i class="fas fa-fingerprint"></i> <span> Biometric Device </span>
-                                </a>
-                            </li>
-
-                        </ul>
-						<!-- Log on to codeastro.com for more projects! -->
-                    </div>
-                    <!-- Sidebar -->
-                    <div class="clearfix"></div>
-
-                </div>
-                <!-- Sidebar -left -->
-
-            </div>
-            <!-- Left Sidebar End -->
