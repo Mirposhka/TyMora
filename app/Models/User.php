@@ -20,29 +20,18 @@ class User extends Authenticatable
         return $this->belongsToMany('App\Models\Role', 'role_users', 'user_id', 'role_id');
     }
 
-    public function hasAnyRole($roles)
+    public function hasAnyRole($roles): bool
     {
-        if (Is_array($roles)) {
-            foreach ($roles as $role) {
-                if ($this->hasRole($role)) {
-                    return true;
-                }
-            }
-        } else {
-            if ($this->hasRole($roles)) {
-                return true;
-            }
+        if (empty($roles)) {
+            return false;
         }
 
-        return false;
+        return $this->roles()->whereIn('slug', (array) $roles)->exists();
     }
 
-    public static function hasRole($role)
+    public function hasRole(string $role): bool
     {
-        if (auth()->user()->roles()->first()->slug === $role) {
-            return true;
-        }
-        return false;
+        return $this->hasAnyRole([$role]);
     }
 
 
