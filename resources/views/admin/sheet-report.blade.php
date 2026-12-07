@@ -93,7 +93,7 @@
                     @endforeach
                 </tbody>
                 <tfoot>
-                    <tr class="font-weight-semibold" style="background: #f8fafc;">
+                    <tr class="font-weight-semibold tymora-tfoot-row">
                         <td colspan="2">Total ({{ $employees->count() }} {{ \Illuminate\Support\Str::plural('employee', $employees->count()) }})</td>
                         <td class="text-right">{{ $totPresent }}</td>
                         <td class="text-right">{{ $totLateDays }}</td>
