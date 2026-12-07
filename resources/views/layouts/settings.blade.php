@@ -1,16 +1,12 @@
 <div class="page-title-box">
     <div class="row align-items-center">
-         @yield('breadcrumb')
-            <div class="col-sm-6">
-                <div class="float-right d-none d-md-block">
-                     <div class="">
-                        @yield('button')
-                     </div>
-                 </div>
-            </div>
+        @yield('breadcrumb')
+        <div class="col-md-6 mt-2 mt-md-0 text-md-right">
+            @yield('button')
+        </div>
     </div>
 </div>
-<!-- end row -->
+
 
 
 
