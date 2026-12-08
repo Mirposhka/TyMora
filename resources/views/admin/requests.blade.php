@@ -13,38 +13,30 @@
 @endsection
 
 @section('button')
-<div class="btn-group btn-group-sm" role="group" aria-label="Filter by request type">
-    <a href="{{ route('requests.index', ['status' => $status]) }}" class="btn {{ $kind === '' ? 'btn-primary' : 'btn-outline-secondary' }}">All Types</a>
-    <a href="{{ route('requests.index', ['status' => $status, 'kind' => 'time_off']) }}" class="btn {{ $kind === 'time_off' ? 'btn-primary' : 'btn-outline-secondary' }}">Time Off</a>
-    <a href="{{ route('requests.index', ['status' => $status, 'kind' => 'correction']) }}" class="btn {{ $kind === 'correction' ? 'btn-primary' : 'btn-outline-secondary' }}">Corrections</a>
+<div class="tymora-segmented" role="group" aria-label="Filter by request type">
+    <a href="{{ route('requests.index', ['status' => $status]) }}" class="{{ $kind === '' ? 'active' : '' }}">All Types</a>
+    <a href="{{ route('requests.index', ['status' => $status, 'kind' => 'time_off']) }}" class="{{ $kind === 'time_off' ? 'active' : '' }}">Time Off</a>
+    <a href="{{ route('requests.index', ['status' => $status, 'kind' => 'correction']) }}" class="{{ $kind === 'correction' ? 'active' : '' }}">Corrections</a>
 </div>
 @endsection
 
 @section('content')
 <div class="card">
     <div class="card-header d-flex flex-wrap align-items-center justify-content-between">
-        <ul class="nav nav-pills card-header-pills">
-            <li class="nav-item">
-                <a class="nav-link py-1 px-3 {{ $status === 'pending' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'pending', 'kind' => $kind]) }}">
-                    Pending <span class="badge badge-light ml-1">{{ $counts['pending'] }}</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link py-1 px-3 {{ $status === 'approved' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'approved', 'kind' => $kind]) }}">
-                    Approved <span class="badge badge-light ml-1">{{ $counts['approved'] }}</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link py-1 px-3 {{ $status === 'rejected' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'rejected', 'kind' => $kind]) }}">
-                    Rejected <span class="badge badge-light ml-1">{{ $counts['rejected'] }}</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link py-1 px-3 {{ $status === 'all' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'all', 'kind' => $kind]) }}">
-                    All
-                </a>
-            </li>
-        </ul>
+        <div class="tymora-segmented" role="tablist" aria-label="Filter by request status">
+            <a class="{{ $status === 'pending' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'pending', 'kind' => $kind]) }}">
+                Pending <span class="badge badge-soft-warning ml-1">{{ $counts['pending'] }}</span>
+            </a>
+            <a class="{{ $status === 'approved' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'approved', 'kind' => $kind]) }}">
+                Approved <span class="badge badge-soft-success ml-1">{{ $counts['approved'] }}</span>
+            </a>
+            <a class="{{ $status === 'rejected' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'rejected', 'kind' => $kind]) }}">
+                Rejected <span class="badge badge-soft-danger ml-1">{{ $counts['rejected'] }}</span>
+            </a>
+            <a class="{{ $status === 'all' ? 'active' : '' }}" href="{{ route('requests.index', ['status' => 'all', 'kind' => $kind]) }}">
+                All
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         @if ($requests->isEmpty())

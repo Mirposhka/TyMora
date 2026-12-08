@@ -19,6 +19,26 @@
 @endsection
 
 @section('content')
+@if ($employees->isNotEmpty())
+<div class="tymora-summary-bar">
+    <div class="tymora-summary-chip">
+        <i class="fas fa-users text-muted"></i>
+        <span>Total Staff</span>
+        <strong>{{ $employees->count() }}</strong>
+    </div>
+    <div class="tymora-summary-chip">
+        <i class="fas fa-laptop-house text-muted"></i>
+        <span>Remote Enabled</span>
+        <strong>{{ $employees->where('allow_remote_punch', true)->count() }}</strong>
+    </div>
+    <div class="tymora-summary-chip">
+        <i class="fas fa-key text-muted"></i>
+        <span>PIN Ready</span>
+        <strong>{{ $employees->filter(fn ($e) => !empty($e->pin_code))->count() }}</strong>
+    </div>
+</div>
+@endif
+
 <div class="card">
     <div class="card-body">
         @if ($employees->isEmpty())
@@ -32,27 +52,36 @@
             </div>
         @else
             <div class="table-responsive">
-                <table id="datatable-buttons" class="table table-hover table-bordered dt-responsive nowrap" style="width: 100%;">
+                <table id="datatable-buttons" class="table table-hover tymora-table dt-responsive nowrap tymora-tabular" style="width: 100%;">
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Name</th>
-                            <th>Position</th>
+                            <th>Employee</th>
                             <th>Email</th>
                             <th>Schedule</th>
                             <th>Punch Access</th>
                             <th>Added</th>
-                            <th>Actions</th>
+                            <th class="text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($employees as $employee)
-                            @php($schedule = $employee->schedules->first())
+                            @php
+                                $schedule = $employee->schedules->first();
+                                $initials = collect(explode(' ', trim($employee->name)))->filter()->take(2)->map(fn ($p) => strtoupper(substr($p, 0, 1)))->implode('') ?: '?';
+                            @endphp
                             <tr>
-                                <td>{{ $employee->id }}</td>
-                                <td class="font-weight-medium text-dark">{{ $employee->name }}</td>
-                                <td>{{ $employee->position }}</td>
-                                <td>{{ $employee->email ?? '—' }}</td>
+                                <td class="text-muted">#{{ $employee->id }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="tymora-avatar mr-2">{{ $initials }}</span>
+                                        <div>
+                                            <div class="font-weight-medium text-dark">{{ $employee->name }}</div>
+                                            <small class="text-muted">{{ $employee->position }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted">{{ $employee->email ?? '—' }}</td>
                                 <td>
                                     @if ($schedule)
                                         <span class="badge badge-soft-primary">{{ $schedule->slug }}</span>
@@ -73,11 +102,11 @@
                                     @endif
                                 </td>
                                 <td class="text-muted">{{ optional($employee->created_at)->format('Y-m-d') }}</td>
-                                <td>
+                                <td class="text-right">
                                     <a href="#edit{{ $employee->id }}" data-toggle="modal" class="btn btn-outline-secondary btn-sm" aria-label="Edit {{ $employee->name }}" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    <a href="#delete{{ $employee->id }}" data-toggle="modal" class="btn btn-outline-danger btn-sm" aria-label="Delete {{ $employee->name }}" title="Delete">
+                                    <a href="#delete{{ $employee->id }}" data-toggle="modal" class="btn btn-outline-danger btn-sm ml-1" aria-label="Delete {{ $employee->name }}" title="Delete">
                                         <i class="fas fa-trash-alt"></i>
                                     </a>
                                 </td>

@@ -71,6 +71,10 @@ textarea:focus-visible,
     gap: 10px;
 }
 
+.topbar .topbar-left .logo .tymora-brand > span {
+    color: #ffffff !important;
+}
+
 .tymora-logo-mark {
     display: block;
     border-radius: 7px;
@@ -403,19 +407,198 @@ textarea:focus-visible,
     font-weight: 600;
 }
 
-/* Tables */
+/* Tables — Modern SaaS horizontal dividers */
+.table {
+    margin-bottom: 0;
+}
+
 .table thead th {
     background: #f8fafc;
     color: var(--tymora-muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
+    border-top: none;
     border-bottom: 1px solid var(--tymora-border);
+    padding: 11px 14px;
 }
 
 .table td {
     vertical-align: middle;
+    padding: 12px 14px;
+    border-top: 1px solid var(--tymora-border);
+}
+
+.tymora-table {
+    border: none !important;
+}
+
+.tymora-table th,
+.tymora-table td {
+    border-left: none !important;
+    border-right: none !important;
+}
+
+.tymora-table tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+/* Modern DataTables Toolbar */
+.dataTables_wrapper .row:first-child {
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.dataTables_wrapper .row:last-child {
+    align-items: center;
+    margin-top: 14px;
+}
+
+.dataTables_wrapper .dt-buttons.btn-group {
+    gap: 6px;
+}
+
+.dataTables_wrapper .dt-buttons .btn,
+.dataTables_wrapper .dt-buttons .btn-secondary {
+    border-radius: 6px !important;
+    font-size: 12px;
+    padding: 5px 10px;
+    font-weight: 500;
+    background: transparent !important;
+    border: 1px solid var(--tymora-border) !important;
+    color: var(--tymora-muted) !important;
+    box-shadow: none !important;
+}
+
+.dataTables_wrapper .dt-buttons .btn:hover,
+.dataTables_wrapper .dt-buttons .btn-secondary:hover,
+.dataTables_wrapper .dt-buttons .btn:focus {
+    background: rgba(148, 163, 184, 0.12) !important;
+    color: var(--tymora-ink) !important;
+    border-color: var(--tymora-border) !important;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 7px;
+    padding: 5px 12px;
+    min-width: 220px;
+    font-size: 13px;
+}
+
+.dataTables_wrapper .dataTables_info {
+    font-size: 12px;
+    color: var(--tymora-muted);
+}
+
+.dataTables_wrapper .pagination {
+    gap: 4px;
+    margin-bottom: 0;
+}
+
+.dataTables_wrapper .page-link {
+    border-radius: 6px !important;
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+/* Segmented Tabs & Pills */
+.tymora-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--tymora-border);
+}
+
+.tymora-segmented .nav-link,
+.tymora-segmented a {
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tymora-muted);
+    text-decoration: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.tymora-segmented .nav-link.active,
+.tymora-segmented a.active {
+    background: var(--tymora-surface);
+    color: var(--tymora-ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Native Checkbox Accent & Sleek Scrollbars */
+input[type="checkbox"] {
+    accent-color: var(--tymora-accent);
+}
+
+.tymora-sheet-wrap::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.tymora-sheet-wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tymora-sheet-wrap::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+}
+
+.tymora-sheet-wrap::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
+}
+
+/* Compact Summary Pills Strip */
+.tymora-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.tymora-summary-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: var(--tymora-surface);
+    border: 1px solid var(--tymora-border);
+    font-size: 13px;
+    color: var(--tymora-muted);
+}
+
+.tymora-summary-chip strong {
+    color: var(--tymora-ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Employee Portal Header & Hero */
+.tymora-portal-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--tymora-surface);
+    border-bottom: 1px solid var(--tymora-border);
+}
+
+.tymora-portal-hero {
+    border-left: 3px solid var(--tymora-accent);
+}
+
+.tymora-portal-clock {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--tymora-ink);
 }
 
 .font-weight-medium {
@@ -691,6 +874,7 @@ textarea:focus-visible,
 
 /* Dark Mode Theme */
 [data-theme="dark"] {
+    color-scheme: dark;
     --tymora-bg: #0b1120;
     --tymora-surface: #111827;
     --tymora-border: #1f2937;
@@ -702,6 +886,29 @@ textarea:focus-visible,
     --tymora-sidebar-active: #1e293b;
     --tymora-accent: #14b8a6;
     --tymora-accent-hover: #0d9488;
+}
+
+[data-theme="dark"] .tymora-segmented {
+    background: #0b1120;
+    border-color: var(--tymora-border);
+}
+
+[data-theme="dark"] .tymora-segmented .nav-link.active,
+[data-theme="dark"] .tymora-segmented a.active {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-primary:hover {
+    color: #042f2e;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .dt-button-collection .dropdown-menu,
+[data-theme="dark"] .dt-button-collection {
+    background-color: var(--tymora-surface) !important;
+    border-color: var(--tymora-border) !important;
 }
 
 [data-theme="dark"] .page-title-box .page-title,
