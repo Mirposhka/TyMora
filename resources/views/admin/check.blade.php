@@ -13,8 +13,7 @@
 @section('button')
 <form method="GET" action="{{ route('check') }}" class="form-inline justify-content-md-end">
     <label for="sheet_month" class="sr-only">Select Month</label>
-    <input type="month" id="sheet_month" name="month" value="{{ $month }}" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
-    <button type="submit" class="btn btn-outline-secondary btn-sm">Load</button>
+    <input type="month" id="sheet_month" name="month" value="{{ $month }}" class="form-control form-control-sm" onchange="this.form.submit()">
 </form>
 @endsection
 

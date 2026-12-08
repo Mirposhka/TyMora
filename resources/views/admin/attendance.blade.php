@@ -99,7 +99,7 @@
             </div>
         @else
             <div class="table-responsive">
-                <table id="datatable-buttons" class="table table-hover table-bordered dt-responsive nowrap tymora-tabular" style="width: 100%;">
+                <table id="datatable-buttons" class="table table-hover tymora-table dt-responsive nowrap tymora-tabular" style="width: 100%;">
                     <thead>
                         <tr>
                             <th>Date</th>
@@ -111,12 +111,14 @@
                             <th>Overtime</th>
                             <th>Source</th>
                             <th>Status</th>
-                            <th>Actions</th>
+                            <th class="text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($attendances as $attendance)
                             @php
+                                $empName = optional($attendance->employee)->name ?? 'Deleted Employee';
+                                $initials = collect(explode(' ', trim($empName)))->filter()->take(2)->map(fn ($p) => strtoupper(substr($p, 0, 1)))->implode('') ?: '?';
                                 $schedule = optional($attendance->employee)->schedules ? $attendance->employee->schedules->first() : null;
                                 $key = $attendance->emp_id . '|' . $attendance->attendance_date;
                                 $leave = $leaves->get($key);
@@ -124,10 +126,15 @@
                                 $ot = $overtimes->get($key);
                             @endphp
                             <tr>
-                                <td>{{ $attendance->attendance_date }}</td>
+                                <td class="font-weight-medium">{{ $attendance->attendance_date }}</td>
                                 <td>
-                                    <div class="font-weight-medium text-dark">{{ optional($attendance->employee)->name ?? 'Deleted Employee' }}</div>
-                                    <small class="text-muted">ID #{{ $attendance->emp_id }}</small>
+                                    <div class="d-flex align-items-center">
+                                        <span class="tymora-avatar mr-2">{{ $initials }}</span>
+                                        <div>
+                                            <div class="font-weight-medium text-dark">{{ $empName }}</div>
+                                            <small class="text-muted">ID #{{ $attendance->emp_id }}</small>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="text-muted">
                                     {{ $schedule ? substr($schedule->time_in, 0, 5) . ' - ' . substr($schedule->time_out, 0, 5) : 'Unassigned' }}

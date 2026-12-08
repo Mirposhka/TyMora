@@ -30,34 +30,42 @@
             </div>
         @else
             <div class="table-responsive">
-                <table id="datatable-buttons" class="table table-hover table-bordered dt-responsive nowrap" style="width: 100%;">
+                <table id="datatable-buttons" class="table table-hover tymora-table dt-responsive nowrap tymora-tabular" style="width: 100%;">
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Name</th>
+                            <th>Device</th>
                             <th>IP Address</th>
                             <th>Serial Number</th>
                             <th>Device Sync</th>
-                            <th>Actions</th>
+                            <th class="text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($devices as $finger_device)
                             <tr>
-                                <td>{{ $finger_device->id }}</td>
-                                <td class="font-weight-medium text-dark">{{ $finger_device->name }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="tymora-stat-icon mr-2" style="width: 32px; height: 32px; font-size: 14px;">
+                                            <i class="fas fa-fingerprint"></i>
+                                        </span>
+                                        <div>
+                                            <div class="font-weight-medium text-dark">{{ $finger_device->name }}</div>
+                                            <small class="text-muted">ID #{{ $finger_device->id }}</small>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td><code>{{ $finger_device->ip }}</code></td>
                                 <td><code>{{ $finger_device->serialNumber }}</code></td>
                                 <td>
                                     <form method="POST" action="{{ route('finger_device.add.employee', $finger_device->id) }}" class="d-inline" data-loading-text="Pushing...">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-outline-primary" title="Push employees to device">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary mr-1" title="Push employees to device">
                                             <i class="fas fa-user-plus mr-1"></i> Push Staff
                                         </button>
                                     </form>
                                     <form method="POST" action="{{ route('finger_device.get.attendance', $finger_device->id) }}" class="d-inline" data-loading-text="Syncing...">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-outline-success" title="Import attendance logs from device">
+                                        <button type="submit" class="btn btn-sm btn-outline-success mr-1" title="Import attendance logs from device">
                                             <i class="fas fa-sync-alt mr-1"></i> Sync Logs
                                         </button>
                                     </form>
@@ -65,16 +73,16 @@
                                           onsubmit="return confirm('Clear all attendance logs stored on {{ addslashes($finger_device->name) }}?');"
                                           data-loading-text="Clearing...">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-outline-warning" title="Clear device attendance memory">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Clear device attendance memory">
                                             <i class="fas fa-eraser mr-1"></i> Clear
                                         </button>
                                     </form>
                                 </td>
-                                <td>
+                                <td class="text-right">
                                     <a class="btn btn-sm btn-outline-secondary" href="{{ route('finger_device.show', $finger_device->id) }}" aria-label="View {{ $finger_device->name }}" title="View">
                                         <i class="fas fa-eye"></i>
                                     </a>
-                                    <a class="btn btn-sm btn-outline-secondary" href="{{ route('finger_device.edit', $finger_device->id) }}" aria-label="Edit {{ $finger_device->name }}" title="Edit">
+                                    <a class="btn btn-sm btn-outline-secondary ml-1" href="{{ route('finger_device.edit', $finger_device->id) }}" aria-label="Edit {{ $finger_device->name }}" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
                                     <form action="{{ route('finger_device.destroy', $finger_device->id) }}" method="POST" class="d-inline"
@@ -82,7 +90,7 @@
                                           data-loading-text="Deleting...">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Delete {{ $finger_device->name }}" title="Delete">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger ml-1" aria-label="Delete {{ $finger_device->name }}" title="Delete">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
                                     </form>
