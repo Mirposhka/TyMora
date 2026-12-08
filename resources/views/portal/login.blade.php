@@ -5,7 +5,8 @@
 @section('content')
 <main class="tymora-auth-wrap">
     <div class="text-center mb-4">
-        <a href="{{ route('welcome') }}" class="text-decoration-none">
+        <a href="{{ route('welcome') }}" class="text-decoration-none d-inline-block">
+            <img src="{{ asset('assets/images/tymora-logo.svg') }}" alt="Tymora DTR" width="44" height="44" class="mb-2">
             <h1 class="h4 font-weight-bold mb-1">Tymora <span style="color: var(--tymora-accent);">DTR</span></h1>
         </a>
         <p class="text-muted small mb-0">Employee Portal &mdash; Track your daily time record</p>
