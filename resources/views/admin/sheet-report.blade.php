@@ -14,8 +14,7 @@
 <div class="d-flex flex-wrap align-items-center justify-content-md-end tymora-no-print">
     <form method="GET" action="{{ route('sheet-report') }}" class="form-inline mr-2 mb-1 mb-sm-0">
         <label for="report_month" class="sr-only">Select Month</label>
-        <input type="month" id="report_month" name="month" value="{{ $month }}" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
-        <button type="submit" class="btn btn-outline-secondary btn-sm">Load</button>
+        <input type="month" id="report_month" name="month" value="{{ $month }}" class="form-control form-control-sm" onchange="this.form.submit()">
     </form>
     <a href="{{ route('sheet-report.export-xlsx', ['month' => $month]) }}" class="btn btn-outline-primary btn-sm mr-2">
         <i class="fas fa-file-excel mr-1"></i> Export Excel

@@ -3,6 +3,7 @@
 @section('content')
 <main class="tymora-welcome">
     <div class="tymora-welcome-card">
+        <img src="{{ asset('assets/images/tymora-logo.svg') }}" alt="Tymora DTR" width="44" height="44" class="mb-2">
         <div class="tymora-welcome-brand">Tymora DTR</div>
         <h1 class="h5 text-white font-weight-semibold mb-0">Employee Time Clock</h1>
 
